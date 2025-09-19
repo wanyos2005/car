@@ -2,20 +2,23 @@ from pydantic import BaseModel, EmailStr
 
 class UserBase(BaseModel):
     email: EmailStr
-    role: str = "user"
+    # role: str = "user"
 
 class UserCreate(UserBase):
-    password: str
+    # passcode: str
+    email: str
 
 class UserLogin(BaseModel):
     email: EmailStr
-    password: str
+    passcode: str
 
 class UserRead(UserBase):
-    id: str
+    id: int
 
-    class Config:
-        orm_mode = True
+    model_config = {
+        "from_attributes": True
+    }
+        
 
 class Token(BaseModel):
     access_token: str

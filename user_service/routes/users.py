@@ -24,10 +24,10 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Email already registered")
 
     new_user = User(
-        id=str(uuid.uuid4()),
+        # id=str(uuid.uuid4()),
         email=user.email,
-        hashed_password=hash_password(user.password),
-        role=user.role,
+        # hashed_password=hash_password(user.password),
+        # role=user.role,
     )
     db.add(new_user)
     db.commit()
